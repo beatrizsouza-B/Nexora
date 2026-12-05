@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101020">
+  <meta name="description" content="NEXORA - Transforme objetivos em conquistas.">
+  <title>NEXORA | Metas e Desafios</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="app">
+
+    <aside class="sidebar" id="sidebar">
+      <a href="#" class="brand">
+        NEXORA<span>.</span>
+      </a>
+
+      <p class="menu-title">MENU PRINCIPAL</p>
+
+      <nav>
+        <a href="#inicio" class="nav-link active">⌂ Dashboard</a>
+        <a href="#metas" class="nav-link">◎ Minhas metas</a>
+        <a href="#desafios" class="nav-link">⚡ Desafios</a>
+        <a href="#conquistas" class="nav-link">✧ Conquistas</a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="profile">
+          <div class="avatar">N</div>
+          <div>
+            <strong>Meu espaço</strong>
+            <small>Explorador NEXORA</small>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content" id="inicio">
+
+      <header class="topbar">
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">☰</button>
+
+        <div>
+          <span class="welcome">SEU PRÓXIMO NÍVEL COMEÇA AQUI</span>
+          <h1>Metas e desafios</h1>
+        </div>
+
+        <div class="level">
+          <span>✦</span>
+          <div>
+            <strong id="level">Nível 1</strong>
+            <small id="xp">0 XP</small>
+          </div>
+        </div>
+      </header>
+
+      <section class="hero">
+        <div>
+          <span class="hero-tag">✦ EVOLUA TODOS OS DIAS</span>
+          <h2>Grandes conquistas<br>começam com <span>pequenas ações.</span></h2>
+          <p>Organize seus objetivos, complete desafios e descubra seu potencial.</p>
+          <button class="primary-btn" id="heroCreate">+ Criar minha meta</button>
+        </div>
+
+        <div class="hero-symbol">✧</div>
+      </section>
+
+      <section class="stats">
+
+        <article class="stat-card">
+          <span>◎</span>
+          <p>Metas ativas</p>
+          <h3 id="activeCount">0</h3>
+        </article>
+
+        <article class="stat-card">
+          <span>✓</span>
+          <p>Metas concluídas</p>
+          <h3 id="completedCount">0</h3>
+        </article>
+
+        <article class="stat-card">
+          <span>⚡</span>
+          <p>XP conquistado</p>
+          <h3 id="xpCount">0</h3>
+        </article>
+
+        <article class="stat-card">
+          <span>★</span>
+          <p>Conquistas</p>
+          <h3 id="achievementCount">0</h3>
+        </article>
+
+      </section>
+
+      <section class="section" id="metas">
+
+        <div class="section-heading">
+          <div>
+            <span class="section-label">SEU CRESCIMENTO</span>
+            <h2>Minhas metas</h2>
+          </div>
+
+          <button class="outline-btn" id="createGoal">+ Nova meta</button>
+        </div>
+
+        <div class="filter-bar">
+          <button class="filter active" data-filter="all">Todas</button>
+          <button class="filter" data-filter="active">Em andamento</button>
+          <button class="filter" data-filter="completed">Concluídas</button>
+        </div>
+
+        <div class="goals-grid" id="goalsList"></div>
+
+        <div class="empty-state" id="emptyGoals" hidden>
+          <span>◎</span>
+          <h3>Nenhuma meta por aqui</h3>
+          <p>Crie sua primeira meta e comece sua evolução.</p>
+          <button class="primary-btn" id="emptyCreate">Criar primeira meta</button>
+        </div>
+
+      </section>
+
+      <section class="section" id="desafios">
+
+        <div class="section-heading">
+          <div>
+            <span class="section-label">SUPERE SEUS LIMITES</span>
+            <h2>Desafios disponíveis</h2>
+          </div>
+        </div>
+
+        <div class="challenges-grid" id="challengesList"></div>
+
+      </section>
+
+      <section class="section" id="conquistas">
+
+        <div class="section-heading">
+          <div>
+            <span class="section-label">SUAS VITÓRIAS</span>
+            <h2>Minhas conquistas</h2>
+          </div>
+        </div>
+
+        <div class="achievements-grid" id="achievementsList"></div>
+
+      </section>
+
+      <footer>
+        <p>© 2026 NEXORA. Evolua, conecte-se e conquiste.</p>
+      </footer>
+
+    </main>
+  </div>
+
+  <!-- MODAL DE NOVA META -->
+
+  <div class="modal" id="goalModal" aria-hidden="true">
+    <div class="modal-content">
+
+      <button class="close-btn" data-close="goalModal" aria-label="Fechar">×</button>
+
+      <span class="section-label">NOVO OBJETIVO</span>
+      <h2>Crie sua meta</h2>
+      <p class="modal-description">Transforme seus planos em ações reais.</p>
+
+      <form id="goalForm">
+
+        <label for="goalTitle">Nome da meta</label>
+        <input id="goalTitle" type="text" maxlength="70"
+          placeholder="Ex: Aprender programação" required>
+
+        <label for="goalCategory">Categoria</label>
+        <select id="goalCategory" required>
+          <option value="Pessoal">Pessoal</option>
+          <option value="Profissional">Profissional</option>
+          <option value="Estudos">Estudos</option>
+          <option value="Financeira">Financeira</option>
+          <option value="Saúde">Saúde</option>
+          <option value="Social">Social</option>
+        </select>
+
+        <label for="goalPriority">Prioridade</label>
+        <select id="goalPriority">
+          <option value="Alta">Alta</option>
+          <option value="Média" selected>Média</option>
+          <option value="Baixa">Baixa</option>
+        </select>
+
+        <label for="goalDate">Prazo final</label>
+        <input id="goalDate" type="date" required>
+
+        <label for="goalTasks">Etapas da meta</label>
+        <textarea id="goalTasks" rows="4"
+          placeholder="Digite uma tarefa por linha&#10;Ex: Estudar HTML&#10;Praticar CSS&#10;Criar um projeto"></textarea>
+
+        <button type="submit" class="primary-btn full-btn">
+          Criar meta ✦
+        </button>
+
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL DE TAREFAS -->
+
+  <div class="modal" id="taskModal" aria-hidden="true">
+    <div class="modal-content">
+
+      <button class="close-btn" data-close="taskModal" aria-label="Fechar">×</button>
+
+      <span class="section-label">ACOMPANHAMENTO</span>
+      <h2 id="taskModalTitle">Detalhes da meta</h2>
+
+      <div id="taskDetails"></div>
+
+      <button class="danger-btn full-btn" id="deleteGoal">
+        Excluir meta
+      </button>
+
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
